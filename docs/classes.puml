@@ -1,0 +1,37 @@
+@startuml
+class Entreprise {
+ id: int
+ nom: string
+ ville: string
+ secteur: string
+ email: string
+ createdAt: DateTimeImmutable
+ +addOffreStage()
+ +removeOffreStage()
+}
+class OffreStage {
+ id: int
+ titre: string
+ description: text
+ dureeMois: int
+ lieu: string
+ dateLimite: date
+ createdAt: DateTimeImmutable
+ +isExpiree(): bool
+ +getNombreCandidatures(): int
+ +addCandidature()
+ +removeCandidature()
+}
+class Candidature {
+ id: int
+ nomCandidat: string
+ emailCandidat: string
+ statut: string
+ cvFilename: string?
+ dateCandidature: date
+ createdAt: DateTimeImmutable
+ +setStatut()
+}
+Entreprise "1" -right- "0..*" OffreStage : OneToMany / ManyToOne
+OffreStage "1" -right- "0..*" Candidature : OneToMany / ManyToOne
+@enduml

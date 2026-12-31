@@ -1,0 +1,12 @@
+{% extends 'base.html.twig' %}{% import 'components/macros.html.twig' as ui %}
+{% set title=item.titre %}
+{% block body %}
+<nav><a href="/{{ module }}">← {{ module|capitalize }}</a><button class="ms-auto" onclick="print()"><i data-lucide="printer"></i> Imprimer</button></nav>
+<section class="panel"><div class="heading"><h1>{{ title }}</h1>{% include 'components/_actions.html.twig' with {detail:true} %}</div>
+{% set e=item.entreprise %}<a href="/entreprises/{{ e.id }}">{{ e }} · {{ e.secteur }} · {{ e.email }}</a>
+<p class="mt-3">{{ item.description|nl2br }}</p>
+{{ ui.badge(item.statut) }} {{ item.lieu }} · {{ item.dureeMois }} mois · Date limite {{ item.dateLimite|date('d/m/Y') }}
+<hr><div class="heading"><h2><a href="/offres/{{ item.id }}/candidatures">{{ item.nombreCandidatures }} candidature(s)</a></h2>
+{% if not item.expiree %}<a class="btn btn-primary" href="/offres/{{ item.id }}/candidatures/nouvelle">Ajouter une candidature</a>{% endif %}</div>
+{% for c in item.candidatures %}<div class="line"><a href="/candidatures/{{ c.id }}">{{ c.nomCandidat }} · {{ c.emailCandidat }}</a>{{ ui.status(c) }}</div>{% endfor %}
+</section>{% endblock %}

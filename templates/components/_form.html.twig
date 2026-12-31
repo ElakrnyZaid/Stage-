@@ -1,0 +1,5 @@
+<section class="panel editor"><h1>{{ title }}</h1><p>* Champs obligatoires</p>
+{{ form_start(form, {attr:{novalidate:'novalidate'}}) }}
+{{ form_widget(form) }}
+<button class="btn btn-primary">Enregistrer</button> <a class="btn btn-light" href="/{{ module }}{{ item.id?'/'~item.id }}">Annuler</a>
+{{ form_end(form) }}</section>

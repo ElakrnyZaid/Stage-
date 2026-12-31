@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="fr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ title|default('Tableau de bord') }} · StageFlow</title>
+<link rel="stylesheet" href="/lib/bootstrap.css">
+<link rel="stylesheet" href="/styles/app.css">
+<script src="/js/theme.js"></script>
+<script defer src="/lib/icons.js"></script><script defer src="/lib/chart.js"></script>
+<script type="module" src="/app.js"></script></head>
+<body>
+{% set module=module|default('dashboard') %}
+{% set q=app.request.query.all %}
+{% include 'components/_sidebar.html.twig' %}
+<div class="workspace">
+{% include 'components/_navbar.html.twig' %}
+<main>{% include 'components/_flash.html.twig' %}{% block body %}{% endblock %}</main>
+</div><div id="toast" role="status" hidden></div></body></html>

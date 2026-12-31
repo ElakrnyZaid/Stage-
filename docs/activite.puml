@@ -1,0 +1,16 @@
+@startuml
+start
+:Saisir la candidature;
+if (Offre ouverte, dates et email valides, sans doublon ?) then (oui)
+ :Enregistrer la candidature reçue;
+ :Étudier le dossier;
+ if (Sélection ?) then (oui)
+ :Retenue;
+ else (non)
+ :Refusée;
+ endif
+else (non)
+ :Afficher les erreurs;
+endif
+stop
+@enduml

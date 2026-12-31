@@ -1,0 +1,4 @@
+@media(max-width:1200px){.metrics,.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:960px){body aside{display:none}body.open aside{display:flex}body .workspace{margin:0}body #menu{display:block}}
+@media(max-width:720px){.grid2,.grid3{grid-template-columns:100%}.metrics{gap:8px}.metric{padding:12px;gap:6px}.metric .symbol{width:30px;height:30px}.metric>svg,.hero>svg,body header strong{display:none}.metric small{font-size:11px}.hero{padding:22px}.hero p{max-width:100%}body .search input{width:32vw}body #results{right:-80px}body header{gap:10px}}
+@media print{body aside,body header,body nav,.btn,.actions{display:none}body .workspace{margin:0}}

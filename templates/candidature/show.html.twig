@@ -1,0 +1,8 @@
+{% extends 'base.html.twig' %}{% import 'components/macros.html.twig' as ui %}
+{% set title=item.nomCandidat %}
+{% block body %}
+<nav><a href="/{{ module }}">← {{ module|capitalize }}</a><button class="ms-auto" onclick="print()"><i data-lucide="printer"></i> Imprimer</button></nav>
+<section class="panel"><div class="heading"><h1>{{ title }}</h1>{% include 'components/_actions.html.twig' with {detail:true} %}</div>
+<p>{{ item.emailCandidat }} · {{ item.dateCandidature|date('d/m/Y') }}</p>
+<a href="/offres/{{ item.offreStage.id }}">{{ item.offreStage }}</a> {{ ui.status(item) }}
+{% if item.cvFilename %}<form class="filters" method="post" action="/candidatures/{{ item.id }}/cv"><input type="password" required name="code" placeholder="Code d’accès CV"><input type="hidden" name="_token" value="{{ csrf_token('cv'~item.id) }}"><button class="btn btn-primary">Télécharger le CV</button></form>{% endif %}</section>{% endblock %}

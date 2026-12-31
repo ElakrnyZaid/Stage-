@@ -1,0 +1,2 @@
+<div class="actions">{% if not detail|default(false) %}<a title="Consulter" href="/{{ module }}/{{ item.id }}"><i data-lucide="eye"></i></a>{% endif %}<a title="Modifier" href="/{{ module }}/{{ item.id }}/modifier"><i data-lucide="pencil"></i>{{ detail|default(false)?' Modifier' }}</a>
+{% include dir~'/_delete_form.html.twig' %}</div>

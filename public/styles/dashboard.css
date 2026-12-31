@@ -1,0 +1,25 @@
+.hero{position:relative;background:linear-gradient(110deg,#473cc1,#6863eb 65%,#8276ff);border-radius:19px;color:white;padding:28px 32px;overflow:hidden}
+.hero>div{position:relative;z-index:1}
+.hero p{color:#eeedff;font-size:15px;max-width:68%}
+.hero .btn{background:white;color:#4b43c6}
+.hero>svg{position:absolute;right:0;top:0;height:100%;width:34%}
+.metrics,.grid2,.grid3{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:22px}
+.grid2{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.plot{height:236px;margin-top:20px}
+.metric{display:flex;align-items:center;gap:14px;position:relative;color:var(--ink);padding:19px;animation:enter .4s ease-out}
+.metric:hover{transform:translateY(-3px);filter:none;box-shadow:0 10px 24px #1425570d}
+.metric>svg{position:absolute;right:12px;top:12px;color:#a4afc5;width:15px}
+.metric b{font-size:27px;display:block;line-height:1.25}
+.metric small{font-weight:500}
+.metric .symbol{border-radius:14px;width:46px;height:46px}
+.symbol svg{width:23px;height:23px}
+.tone0{--tone:#6355df;--pale:#edeaff}
+.tone1{--tone:#3277e3;--pale:#e3efff}
+.tone2{--tone:#00996c;--pale:#dbf8ec}
+.tone3{--tone:#eb8219;--pale:#fff0db}
+.tone4{--tone:#9044d5;--pale:#f4e7ff}
+.tone5{--tone:#009498;--pale:#dcf6f7}
+.tone6{--tone:#e44762;--pale:#ffe6ed}
+.tone7{--tone:#2086cc;--pale:#e1f5ff}
+@keyframes enter{from{opacity:0;transform:translateY(5px)}}

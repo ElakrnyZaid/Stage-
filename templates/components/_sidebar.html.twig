@@ -1,0 +1,6 @@
+<aside><a class="brand" href="/dashboard"><i data-lucide="layers"></i>StageFlow</a>
+<small>ESPACE DE GESTION</small>
+{% for path,link in {dashboard:['layout-dashboard','Tableau de bord'],entreprises:['building-2','Entreprises'],offres:['briefcase-business','Offres de stage'],candidatures:['users','Candidatures'],statistiques:['chart-no-axes-combined','Statistiques']} %}
+<a href="/{{ path }}" class="{{ module==path?'active' }}"><i data-lucide="{{ link[0] }}"></i>{{ link[1] }}</a>
+{% endfor %}
+<footer><span class="avatar">RS</span><div>Responsable<br><small>Service des stages</small></div></footer></aside>

@@ -1,0 +1,5 @@
+<div class="metrics">{% for m in metrics %}<a class="metric tone{{ loop.index0 }}" href="/{{ m[3] }}"><span class="symbol"><i data-lucide="{{ m[2] }}"></i></span><div><small>{{ m[0] }}</small><b>{{ m[1] }}</b></div><i data-lucide="arrow-up-right"></i></a>{% endfor %}</div>
+{% if module=='statistiques' %}<div class="grid3">{% for label,n in ratios %}<section class="panel">{{ label }}<h1>{{ n }}</h1></section>{% endfor %}</div>{% endif %}
+<div class="grid2">{% for graph in charts %}<section class="panel"><h2>{{ graph[0] }}</h2>
+{% if graph[2]|reduce((s,n)=>s+n,0)>0 %}<div class="plot"><canvas aria-label="{{ graph[0] }}" data-series="{{ graph|json_encode|e('html_attr') }}"></canvas></div>{% else %}<p>Aucune donnée disponible.</p>{% endif %}</section>{% endfor %}
+<section class="panel"><h2>Entreprises les plus actives</h2>{% for name,n in companies %}<div class="line">{{ name }}<b class="ms-auto">{{ n }} offre(s)</b></div>{% else %}Aucune entreprise.{% endfor %}</section>

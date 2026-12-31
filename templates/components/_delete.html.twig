@@ -1,0 +1,1 @@
+<form method="post" action="/{{ module }}/{{ item.id }}/supprimer" data-confirm><input type="hidden" name="_token" value="{{ csrf_token(module~item.id) }}"><button title="Supprimer" class="text-danger"><i data-lucide="trash-2"></i>{{ detail|default(false)?' Supprimer' }}</button></form>

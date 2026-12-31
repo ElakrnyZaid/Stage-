@@ -1,0 +1,10 @@
+controllers:
+    resource: routing.controllers
+offre_candidatures:
+    path: /offres/{offre<\d+>}/candidatures
+    controller: App\Controller\CandidatureController::index
+    methods: GET
+offre_postuler:
+    path: /offres/{offre<\d+>}/candidatures/nouvelle
+    controller: App\Controller\CandidatureController::save
+    methods: [GET, POST]

@@ -1,0 +1,11 @@
+<form class="filters" method="get" action="/{{ module }}">
+{% if module!='statistiques' %}
+<input name="q" type="search" value="{{ q.q??'' }}" placeholder="{{ {entreprises:'Nom',offres:'Titre ou entreprise',candidatures:'Nom, email ou entreprise'}[module] }}" aria-label="Recherche">
+{% if module=='offres' %}<input type="hidden" name="vue" value="{{ q.vue??'' }}"><input type="hidden" name="etat" value="{{ q.etat??'' }}">{% endif %}
+{% endif %}
+{% for key,values in filters %}<select name="{{ key }}" aria-label="{{ key }}"><option value="">{{ {lieu:'Ville',duree_mois:'Durée (mois)'}[key]??key|capitalize }}</option>{% for k,v in values %}<option value="{{ k }}" {{ (q[key]??'')==k?'selected' }}>{{ v }}</option>{% endfor %}</select>{% endfor %}
+{% if module=='statistiques' %}{% for key,label in {de:'Du',a:'Au'} %}<label>{{ label }} <input name="{{ key }}" type="date" value="{{ q[key]??'' }}"></label>{% endfor %}
+{% else %}
+{% if module=='candidatures' %}<input aria-label="Date" type="date" name="date" value="{{ q.date??'' }}">{% endif %}
+<select aria-label="Tri" name="tri">{% for k in sorts|keys %}<option {{ (q.tri??'')==k?'selected' }}>{{ k }}</option>{% endfor %}</select>{% endif %}
+<button class="btn btn-primary">Filtrer</button><a title="Réinitialiser" href="/{{ module }}"><i data-lucide="rotate-ccw"></i></a></form>

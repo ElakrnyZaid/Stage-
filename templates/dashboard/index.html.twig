@@ -1,0 +1,14 @@
+{% extends 'base.html.twig' %}{% import 'components/macros.html.twig' as ui %}
+{% block body %}
+<section class="hero"><div><h1>Bienvenue sur StageFlow</h1><p>Gérez vos entreprises, vos offres et vos candidatures depuis un seul espace.</p>
+<a class="btn" href="/offres/nouvelle"><i data-lucide="plus"></i>Publier une offre</a></div>
+<svg viewBox="0 0 420 190" aria-hidden="true"><circle cx="290" cy="96" r="138" fill="#ffffff0c"/><circle cx="290" cy="96" r="94" fill="#ffffff12"/>
+<path d="M0 167C149 169 160 43 91 80S150 196 229 96" stroke="#ffffffa0" stroke-width="2" stroke-dasharray="6 6" fill="none"/>
+<path fill="#f9faff" d="M172 80L365 25 292 160 248 115 223 144 220 103Z"/><path fill="#b7c3ff" d="M220 103L365 25 239 111 223 144Z"/><path fill="#8396ef" d="M223 144L239 111 253 118Z"/><path fill="#dbe3ff" d="M239 111L365 25 292 160Z"/>
+<path fill="#8cf6dc" d="M144 23l4 11 11 4-11 4-4 11-4-11-11-4 11-4zm218 87 4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/></svg></section>
+<div class="heading"><h2>Vue d’ensemble</h2><a href="/statistiques">Voir les statistiques <i data-lucide="arrow-right"></i></a></div>
+{% include 'components/_stats.html.twig' %}
+{% for title,rows in {'Dernières offres publiées':recentes,'Dernières candidatures':dossiers,'Échéances à 7 jours':proches} %}
+<section class="panel"><h2>{{ title }}</h2>{% for row in rows %}{% set c=row.nomCandidat is defined %}
+<a class="line" href="/{{ c?'candidatures':'offres' }}/{{ row.id }}"><div>{{ c?row.nomCandidat:row.titre }}<br><small>{{ c?row.offreStage.titre:row.entreprise.nom }} · {{ (c?row.dateCandidature:row.dateLimite)|date('d/m/Y') }}</small></div>{{ ui.badge(row.statut) }}</a>{% else %}Aucun élément.{% endfor %}</section>{% endfor %}</div>
+<section class="panel"><h2>Actions rapides</h2><nav>{% for url,label in {entreprises:'Ajouter une entreprise',offres:'Publier une offre',candidatures:'Ajouter une candidature'} %}<a href="/{{ url }}/nouvelle">+ {{ label }}</a>{% endfor %}</nav></section>{% endblock %}

@@ -1,0 +1,18 @@
+@startuml
+left to right direction
+actor "Responsable du service des stages" as R
+R --> (Gérer les entreprises)
+R --> (Ajouter une entreprise)
+R --> (Modifier une entreprise)
+R --> (Supprimer une entreprise)
+R --> (Consulter les entreprises)
+R --> (Gérer les offres)
+R --> (Publier une offre)
+R --> (Modifier une offre)
+R --> (Supprimer une offre)
+R --> (Rechercher une offre)
+R --> (Enregistrer une candidature)
+R --> (Modifier le statut d’une candidature)
+R --> (Consulter les candidatures)
+R --> (Consulter les statistiques)
+@enduml

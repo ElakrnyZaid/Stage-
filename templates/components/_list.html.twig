@@ -1,0 +1,20 @@
+{% import 'components/macros.html.twig' as ui %}
+<div class="heading"><h1>{{ title }}</h1><a class="btn btn-primary" href="{{ module=='candidatures' and q.offre|default('') ? '/offres/'~q.offre~'/candidatures/nouvelle' : '/'~module~'/nouvelle' }}"><i data-lucide="plus"></i>{{ action }}</a></div>
+{% set cards=module=='offres' and (q.vue??'')!='table' %}
+{% if module=='offres' %}<nav>{% for k,v in {'':'Toutes les offres',actives:'En cours',expirees:'Expirées',proches:'Expire bientôt'} %}<a class="{{ (q.etat??'')==k?'selected' }}" href="?{{ q|merge({etat:k,page:1})|url_encode }}">{{ v }}</a>{% endfor %}
+<a class="ms-auto" title="Cartes" href="?{{ q|merge({vue:'cartes'})|url_encode }}"><i data-lucide="layout-grid"></i></a><a title="Tableau" href="?{{ q|merge({vue:'table'})|url_encode }}"><i data-lucide="list"></i></a></nav>{% endif %}
+{% if counters %}<nav><a href="/candidatures/export.csv?{{ q|url_encode }}">Exporter en CSV</a>{% for k,n in counters %}<span class="pill" data-status="{{ k }}">{{ k }} · {{ n }}</span>{% endfor %}</nav>{% endif %}
+{% include 'components/_filters.html.twig' %}
+{% if cards %}<div class="grid3">{% for item in items %}<section class="panel job">
+{{ ui.badge(item.statut) }} <small>{{ item.expiree?'Échue':item.jours~' j restants' }}</small>
+<div class="line">{{ ui.avatar(item.entreprise.nom,item.entreprise.id) }}{{ item.entreprise.nom }}</div>
+<h2><a href="/offres/{{ item.id }}">{{ item.titre }}</a></h2><p>{{ item.description|slice(0,115) }}{{ item.description|length>115?'…' }}</p>
+<div>{{ item.lieu }} · {{ item.dureeMois }} mois · {{ item.dateLimite|date('d/m/Y') }}</div>
+<hr><div class="heading">{{ item.nombreCandidatures }} candidature(s){% include 'components/_actions.html.twig' %}</div></section>{% else %}Aucune offre.{% endfor %}</div>
+{% else %}<section class="panel table-responsive"><table><thead><tr>{% for label in {entreprises:['Entreprise','Ville','Secteur','Email','Offres'],offres:['Titre','Entreprise','Lieu','Durée','Limite','Statut','Candidatures'],candidatures:['Candidat','Offre','Entreprise','Date','Statut']}[module] %}<th>{{ label }}</th>{% endfor %}<th>Actions</th></tr></thead><tbody>
+{% for item in items %}<tr>
+{% if module=='entreprises' %}<td><a href="/entreprises/{{ item.id }}">{{ ui.avatar(item.nom,item.id) }} {{ item.nom }}</a></td><td>{{ item.ville }}</td><td>{{ item.secteur }}</td><td>{{ item.email }}</td><td>{{ item.offreStages|length }}</td>
+{% elseif module=='offres' %}<td><a href="/offres/{{ item.id }}">{{ item.titre }}</a></td><td>{{ item.entreprise.nom }}</td><td>{{ item.lieu }}</td><td>{{ item.dureeMois }} mois</td><td>{{ item.dateLimite|date('d/m/Y') }}</td><td>{{ ui.badge(item.statut) }}</td><td>{{ item.nombreCandidatures }}</td>
+{% else %}<td><a href="/candidatures/{{ item.id }}">{{ ui.avatar(item.nomCandidat,item.id) }} {{ item.nomCandidat }}</a><br><small>{{ item.emailCandidat }}</small></td><td><a href="/offres/{{ item.offreStage.id }}">{{ item.offreStage.titre }}</a></td><td>{{ item.offreStage.entreprise.nom }}</td><td>{{ item.dateCandidature|date('d/m/Y') }}</td><td>{{ ui.status(item) }}</td>{% endif %}
+<td>{% include 'components/_actions.html.twig' %}</td></tr>{% else %}<tr><td colspan="8">Aucun résultat.</td></tr>{% endfor %}</tbody></table></section>{% endif %}
+{% include 'components/_pagination.html.twig' %}

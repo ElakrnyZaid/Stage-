@@ -1,0 +1,2 @@
+<nav>{{ total }} résultat(s) <span class="ms-auto"></span>
+{% for n in 1..pages %}{% if n==1 or n==pages or (page-n)|abs<=2 %}<a class="btn {{ n==page?'btn-primary':'btn-light' }}" href="/{{ module }}?{{ q|merge({page:n})|url_encode }}">{{ n }}</a>{% endif %}{% endfor %}</nav>

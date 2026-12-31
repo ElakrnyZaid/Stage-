@@ -1,0 +1,3 @@
+{% macro avatar(name,id) %}{% set words=name|split(' ') %}<span class="avatar tone{{ id%6 }}">{{ (words[0]|first ~ (words[1]??'')|first)|upper }}</span>{% endmacro %}
+{% macro badge(status) %}<span class="pill" data-status="{{ status }}">{{ status }}</span>{% endmacro %}
+{% macro status(c) %}<select aria-label="Statut de {{ c.nomCandidat }}" class="pill" data-status="{{ c.statut }}" data-url="/candidatures/{{ c.id }}/statut" data-token="{{ csrf_token('statut'~c.id) }}">{% for s in constant('App\\Entity\\Candidature::STATUTS') %}<option {{ s==c.statut?'selected' }}>{{ s }}</option>{% endfor %}</select>{% endmacro %}

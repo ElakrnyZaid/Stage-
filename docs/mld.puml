@@ -1,0 +1,35 @@
+@startuml
+entity entreprise {
+ * id : INT <<PK>>
+ --
+ nom : VARCHAR(150)
+ ville : VARCHAR(100)
+ secteur : VARCHAR(100)
+ email : VARCHAR(180)
+ created_at : DATETIME
+}
+entity offre_stage {
+ * id : INT <<PK>>
+ --
+ * entreprise_id : INT <<FK>>
+ titre : VARCHAR(200)
+ description : TEXT
+ duree_mois : INT
+ lieu : VARCHAR(150)
+ date_limite : DATE
+ created_at : DATETIME
+}
+entity candidature {
+ * id : INT <<PK>>
+ --
+ * offre_stage_id : INT <<FK>>
+ nom_candidat : VARCHAR(150)
+ email_candidat : VARCHAR(180)
+ date_candidature : DATE
+ statut : VARCHAR(20)
+ cv_filename : VARCHAR(255)?
+ created_at : DATETIME
+}
+entreprise ||-right-o{ offre_stage
+offre_stage ||-right-o{ candidature
+@enduml

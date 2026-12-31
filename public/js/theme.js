@@ -1,0 +1,1 @@
+document.documentElement.dataset.bsTheme=localStorage.theme||'light';

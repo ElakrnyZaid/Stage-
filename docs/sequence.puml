@@ -1,0 +1,13 @@
+@startuml
+actor Responsable
+Responsable -> Controleur : POST candidature
+Controleur -> Formulaire : valider CSRF, dates et email
+Formulaire -> Doctrine : vérifier offre et unicité
+alt valide
+ Controleur -> Doctrine : persist et flush
+ Doctrine -> MariaDB : INSERT
+ Controleur --> Responsable : redirection vers la fiche
+else erreur
+ Controleur --> Responsable : erreurs par champ
+end
+@enduml
